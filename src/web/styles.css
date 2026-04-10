@@ -1,0 +1,209 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  
+  /* StudySpace custom colors */
+  --color-ss-rose: var(--ss-rose);
+  --color-ss-rose-dark: var(--ss-rose-dark);
+  --color-ss-rose-pale: var(--ss-rose-pale);
+  --color-ss-sage: var(--ss-sage);
+  --color-ss-sage-pale: var(--ss-sage-pale);
+  --color-ss-lavender: var(--ss-lavender);
+  --color-ss-lav-pale: var(--ss-lav-pale);
+}
+
+:root {
+  --radius: 0.75rem;
+  --background: #FAFAF8;
+  --foreground: #2D2D2D;
+  --card: #FFFFFF;
+  --card-foreground: #2D2D2D;
+  --popover: #FFFFFF;
+  --popover-foreground: #2D2D2D;
+  --primary: #E8B4B8;
+  --primary-foreground: #2D2D2D;
+  --secondary: #F7E8EA;
+  --secondary-foreground: #2D2D2D;
+  --muted: #F5F5F3;
+  --muted-foreground: #7A7A7A;
+  --accent: #F7E8EA;
+  --accent-foreground: #2D2D2D;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #EBEBEB;
+  --input: #F0F0EE;
+  --ring: #E8B4B8;
+  --chart-1: #E8B4B8;
+  --chart-2: #A8C5B5;
+  --chart-3: #C5B8E8;
+  --chart-4: #F4C5A8;
+  --chart-5: #B8D4E8;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #2D2D2D;
+  --sidebar-primary: #E8B4B8;
+  --sidebar-primary-foreground: #2D2D2D;
+  --sidebar-accent: #F7E8EA;
+  --sidebar-accent-foreground: #2D2D2D;
+  --sidebar-border: #EBEBEB;
+  --sidebar-ring: #E8B4B8;
+
+  /* Custom tokens */
+  --ss-rose: #E8B4B8;
+  --ss-rose-dark: #D4949A;
+  --ss-rose-pale: #F7E8EA;
+  --ss-sage: #A8C5B5;
+  --ss-sage-pale: #E8F2ED;
+  --ss-lavender: #C5B8E8;
+  --ss-lav-pale: #F0EDFB;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'DM Sans', sans-serif;
+  }
+  h1, h2, h3 {
+    font-family: 'Fraunces', serif;
+  }
+}
+
+/* Animations */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cardHover {
+  from { transform: translateY(0); box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  to { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+}
+
+@keyframes flipIn {
+  from { transform: rotateY(90deg); opacity: 0; }
+  to { transform: rotateY(0deg); opacity: 1; }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.5s ease forwards;
+}
+
+.animate-fade-up-delay-1 { animation: fadeSlideUp 0.5s ease 0.1s both; }
+.animate-fade-up-delay-2 { animation: fadeSlideUp 0.5s ease 0.2s both; }
+.animate-fade-up-delay-3 { animation: fadeSlideUp 0.5s ease 0.3s both; }
+.animate-fade-up-delay-4 { animation: fadeSlideUp 0.5s ease 0.4s both; }
+
+.animate-flip-in {
+  animation: flipIn 0.35s ease forwards;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 1.5s ease infinite;
+}
+
+/* Card hover effects */
+.hover-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hover-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+/* Flashcard 3D flip */
+.flashcard-container {
+  perspective: 1000px;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+.flashcard-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-front,
+.flashcard-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #E8B4B8; border-radius: 3px; }
+
+/* Drop zone */
+.drop-zone {
+  border: 2px dashed #E8B4B8;
+  transition: all 0.2s ease;
+}
+.drop-zone.drag-over {
+  background: #F7E8EA;
+  border-color: #D4949A;
+}
+
+/* Progress bar custom */
+.progress-rose [data-slot="progress-indicator"] {
+  background: #E8B4B8;
+}
+.progress-sage [data-slot="progress-indicator"] {
+  background: #A8C5B5;
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.wrangler/
+.vite/
+*.local
+.env.local
+.env
+.github-token
+.dev.vars
